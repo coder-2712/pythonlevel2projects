@@ -8,6 +8,25 @@ suits = ['C', 'D', 'H', 'S']
 
 deck_of_cards = []; 
 
+def determine_winner(card_p, card_c):
+    if card_p!='ZZ' and card_c!='ZZ':
+      if cards.index(card_p[1])>cards.index(card_c[1]):
+        return 1
+      elif cards.index(card_p[1])<cards.index(card_c[1]):
+        return 2
+      else:
+         return 0
+    else:
+       if card_p=='ZZ' and card_c!='ZZ':
+          return 1
+       elif card_p!='ZZ' and card_c=='ZZ':
+          return 2
+       else:
+          return 0
+       
+      
+
+
 for kk in range(len(suits)):
     for jj in range(len(cards)):
         deck_of_cards.append(suits[kk]+cards[jj])
@@ -33,8 +52,14 @@ else:
     first_mover = 'computer'
     print('Computer won the toss, it will play first...')
 
-player_cards = deck_of_cards[0:26:1]
-comput = deck_of_cards[26:52:1]
+
+deck_of_cards.append("ZZ")
+deck_of_cards.append("ZZ")
+random.shuffle(deck_of_cards)
+
+
+player_cards = deck_of_cards[0::2]
+comput = deck_of_cards[1::2]
 table_cards = []
 
 move_complete = False
@@ -44,13 +69,24 @@ moves_played = 0
 while not(game_complete):
   
   move_complete = False
+  if len(player_cards)<3 or len (comput)<3:
+     move_complete = True
+     game_complete = True
   
   if len(player_cards)<1 or len(comput)<1:
     move_complete = True
     game_complete = True
   
   while not(move_complete):
-    card_p = player_cards.pop(0)
+    choice_done = False
+    while not choice_done:
+       print("Select a card from these:", end = '')
+       card_p = input(player_cards[0] + ',' + player_cards[1] + ',' + player_cards[2] + '\n')
+       if card_p in player_cards[0:3:1]:
+          player_cards.remove(card_p)
+          choice_done = True
+
+    #card_p = player_cards.pop(0)
     card_c = comput.pop(0)
     print()
     print('your card is:', card_p)
@@ -59,15 +95,17 @@ while not(game_complete):
 
     table_cards.append(card_p)
     table_cards.append(card_c)
+
+    winner = determine_winner(card_p, card_c)
     
-    if cards.index(card_p[1])>cards.index(card_c[1]):
+    if winner == 1:
       print('You win this round!')
       input()
       player_cards.extend(table_cards)
       table_cards.clear()
       move_complete = True
       moves_played = moves_played + 1
-    elif cards.index(card_p[1])<cards.index(card_c[1]):
+    elif winner == 2:
       print('The computer wins this round! ')
       input()
       comput.extend(table_cards)
