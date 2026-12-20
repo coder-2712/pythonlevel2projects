@@ -116,11 +116,7 @@ def draw_sky(colours):
 
         t = segment - index
 
-        colour = blend_colour(
-            colours[index],
-            colours[index + 1],
-            t
-        )
+        colour = blend_colour(colours[index],colours[index + 1], t)
 
         y = -height / 2 + i * strip_height
 
