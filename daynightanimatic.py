@@ -6,7 +6,6 @@ import random
 
 # its supposed to be synced to real time but i added a a part that can speed it up so that the animation is visible, thats why its 720x.
 
-# its supposed to be synced to real time but i added a a part that can speed it up so that the animation is visible, thats why its 720x.
 
 screen = turtle.Screen()
 screen.setup(width=1.0, height=1.0)
@@ -360,16 +359,15 @@ def draw_pixel_cloud(x, y, scale, shade, design, highlight, shadow):
 
                 cloud.end_fill()
 
-
 def draw_clouds(game_time):
 
     cloud.clear()
 
     highlight, shadow = get_cloud_colours(game_time)
 
-    for cloud in clouds:
+    for cloud_data in clouds:
 
-        x, y, scale, shade, design, direction = cloud
+        x, y, scale, shade, design, direction = cloud_data
 
         draw_pixel_cloud(
             x, y, scale, shade, design,
@@ -379,21 +377,21 @@ def draw_clouds(game_time):
 
 def move_clouds():
 
-    for cloud in clouds:
+    for cloud_data in clouds:
 
-        x, y, scale, shade, design, direction = cloud
+        x, y, scale, shade, design, direction = cloud_data
 
-
-        cloud[0] += 0.35 * scale * direction
+        cloud_data[0] += 0.35 * scale * direction
         cloud_width = 14 * 9 * scale
         margin = cloud_width / 2 + 20
-        if direction == 1 and cloud[0] > width / 2 + margin:
 
-            cloud[0] = -width / 2 - margin
+        if direction == 1 and cloud_data[0] > width / 2 + margin:
 
-        elif direction == -1 and cloud[0] < -width / 2 - margin:
+            cloud_data[0] = -width / 2 - margin
 
-            cloud[0] = width / 2 + margin
+        elif direction == -1 and cloud_data[0] < -width / 2 - margin:
+
+            cloud_data[0] = width / 2 + margin
 
 
 ground_keyframes = [
